@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Student registration, document validation, and demo records management.">
+  <title>Student Registration | Syeda Uzra Fatima</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles/registration.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">SU</span><span>Student Services<small>Registration &amp; Records</small></span></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Portfolio</a>
+      <a href="#registration" class="selected">Registration</a>
+      <a href="#records">Student records</a>
+    </nav>
+    <span class="demo-badge"><i></i> DEMO MODE</span>
+  </header>
+
+  <main class="page-shell">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">STUDENT INFORMATION SYSTEM <span>•</span> DEMONSTRATION</p>
+        <h1>Student registration<br><em>&amp; records</em></h1>
+        <p class="welcome-copy">Register students, validate supporting documents, and review records in one place. Files are checked in your browser and are never uploaded or saved.</p>
+      </div>
+      <div class="welcome-meta"><span class="meta-icon">✓</span><span><strong>Private by design</strong><small>Demo data only · No server connection</small></span></div>
+    </section>
+
+    <section class="metrics" aria-label="Validation overview">
+      <article class="metric-card"><span class="metric-icon blue">▤</span><span><small>Total fields checked</small><strong id="metric-fields">0</strong></span></article>
+      <article class="metric-card"><span class="metric-icon green">✓</span><span><small>Valid fields</small><strong id="metric-valid">0</strong></span></article>
+      <article class="metric-card"><span class="metric-icon red">!</span><span><small>Invalid fields</small><strong id="metric-invalid">0</strong></span></article>
+      <article class="metric-card"><span class="metric-icon gold">▣</span><span><small>Files accepted</small><strong id="metric-files">0 / 0</strong></span></article>
+      <article class="metric-card"><span class="metric-icon blue">▦</span><span><small>Bulk records valid</small><strong id="metric-records">0 / 0</strong></span></article>
+    </section>
+
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+    <section class="panel registration-panel" id="registration">
+      <div class="panel-heading">
+        <div><p class="eyebrow">01 / REGISTRATION</p><h2 id="form-heading">Student information</h2></div>
+        <span class="required-note"><b>*</b> Required information</span>
+      </div>
+      <form id="student-form" novalidate>
+        <fieldset>
+          <legend><span class="legend-icon">01</span>Personal information</legend>
+          <div class="form-grid">
+            <label class="field"><span>Student ID <b>*</b></span><input name="student_id" id="student_id" required autocomplete="off"><small class="field-message" id="error-student_id"></small></label>
+            <label class="field"><span>First name <b>*</b></span><input name="first_name" required autocomplete="given-name"><small class="field-message" id="error-first_name"></small></label>
+            <label class="field"><span>Last name <b>*</b></span><input name="last_name" required autocomplete="family-name"><small class="field-message" id="error-last_name"></small></label>
+            <label class="field"><span>Email address <b>*</b></span><input name="email" type="email" required autocomplete="email"><small class="field-message" id="error-email"></small></label>
+            <label class="field"><span>Phone number <b>*</b></span><input name="phone" type="tel" required autocomplete="tel" placeholder="+1 (555) 000-0000"><small class="field-message" id="error-phone"></small></label>
+            <label class="field"><span>Date of birth <b>*</b></span><input name="date_of_birth" id="date_of_birth" type="date" required><small class="field-message" id="error-date_of_birth"></small></label>
+            <label class="field"><span>Gender <b>*</b></span><select name="gender" required><option value="">Select gender</option><option>Female</option><option>Male</option><option>Non-binary</option><option>Prefer not to say</option><option>Self-describe</option></select><small class="field-message" id="error-gender"></small></label>
+            <label class="field field-wide"><span>Address <b>*</b></span><textarea name="address" rows="2" required autocomplete="street-address"></textarea><small class="field-message" id="error-address"></small></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="legend-icon">02</span>Academic information</legend>
+          <div class="form-grid">
+            <label class="field"><span>University / Institution <b>*</b></span><input name="university" required autocomplete="organization"><small class="field-message" id="error-university"></small></label>
+            <label class="field"><span>Department <b>*</b></span><input name="department" required><small class="field-message" id="error-department"></small></label>
+            <label class="field"><span>Course / Program <b>*</b></span><input name="course" required><small class="field-message" id="error-course"></small></label>
+            <label class="field"><span>Enrollment date <b>*</b></span><input name="enrollment_date" type="date" required><small class="field-message" id="error-enrollment_date"></small></label>
+            <label class="field"><span>Academic year <b>*</b></span><input name="academic_year" required placeholder="2026–2027"><small class="field-message" id="error-academic_year"></small></label>
+            <label class="field"><span>Student status <b>*</b></span><select name="status" required><option value="">Select status</option><option>Active</option><option>Pending</option><option>Graduated</option></select><small class="field-message" id="error-status"></small></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="documents">
+          <legend><span class="legend-icon">03</span>Documents &amp; file previews <small>Optional · maximum 5 MB per file</small></legend>
+          <p class="section-help">Files are validated locally. A short progress animation is a demo only; no file is transferred or stored.</p>
+          <div class="upload-grid">
+            <div class="upload-card" data-slot="photo"><label for="file-photo"><span class="upload-symbol">▧</span><strong>Profile photo</strong><small>JPG or PNG</small><span class="drop-label">Choose or drop a file</span></label><input id="file-photo" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" data-slot="photo"><div class="file-list" id="files-photo"></div></div>
+            <div class="upload-card" data-slot="resume"><label for="file-resume"><span class="upload-symbol">▤</span><strong>Resume</strong><small>PDF, DOC, DOCX</small><span class="drop-label">Choose or drop a file</span></label><input id="file-resume" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" data-slot="resume"><div class="file-list" id="files-resume"></div></div>
+            <div class="upload-card" data-slot="transcript"><label for="file-transcript"><span class="upload-symbol">▥</span><strong>Academic transcript</strong><small>PDF</small><span class="drop-label">Choose or drop a file</span></label><input id="file-transcript" type="file" accept=".pdf,application/pdf" data-slot="transcript"><div class="file-list" id="files-transcript"></div></div>
+            <div class="upload-card" data-slot="additional"><label for="file-additional"><span class="upload-symbol">＋</span><strong>Additional documents</strong><small>PDF, DOC, DOCX, JPG, PNG</small><span class="drop-label">Choose or drop files</span></label><input id="file-additional" type="file" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/jpeg,image/png" data-slot="additional"><div class="file-list" id="files-additional"></div></div>
+          </div>
+          <label class="bulk-upload" for="file-bulk"><span class="upload-symbol">⇧</span><span><strong>Bulk student records</strong><small>CSV, XLS, or XLSX · validates and previews the first 10 rows</small></span><span class="button button-secondary">Choose file</span></label>
+          <input id="file-bulk" class="visually-hidden" type="file" accept=".csv,.xls,.xlsx,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+          <div id="bulk-summary" class="bulk-summary" hidden></div>
+          <button type="button" class="text-button" id="remove-bulk" hidden>Remove bulk file</button>
+          <div id="bulk-preview" class="table-wrap" hidden></div>
+          <button type="button" class="text-button" id="import-valid" hidden>Import valid rows only</button>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="button" class="button button-secondary" id="validate-button">Validate form</button>
+          <button type="submit" class="button button-primary" id="submit-button" disabled>Submit registration</button>
+          <button type="button" class="button button-quiet" id="reset-button">Reset form</button>
+          <button type="button" class="button button-quiet" id="report-button" disabled>Download validation report</button>
+        </div>
+        <p class="storage-note"><strong>Demo storage:</strong> student record details may be stored in this browser’s local storage for demonstration. Uploaded documents and bulk files are never stored. Do not enter real student data.</p>
+      </form>
+
+      <section class="results" id="validation-results" aria-live="polite" hidden>
+        <div class="results-heading"><div><p class="eyebrow">VALIDATION RESULTS</p><h3>Review before submitting</h3></div><span id="completion-status" class="status-pill info">Not validated</span></div>
+        <div id="summary-grid" class="summary-grid"></div>
+        <div class="table-wrap"><table><thead><tr><th>Field / File / Row</th><th>Submitted value</th><th>Status</th><th>Error description</th></tr></thead><tbody id="validation-rows"></tbody></table></div>
+      </section>
+    </section>
+
+    <section class="panel records-panel" id="records">
+      <div class="panel-heading">
+        <div><p class="eyebrow">02 / RECORDS MANAGEMENT</p><h2>Student records <span class="count-badge" id="record-count">0</span></h2></div>
+        <span class="demo-storage-label">Local demo storage</span>
+      </div>
+      <div class="record-tools">
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="record-search" type="search" placeholder="Search name or student ID" aria-label="Search records by name or student ID"></label>
+        <label class="filter-label">Status <select id="status-filter"><option value="">All statuses</option><option>Active</option><option>Pending</option><option>Graduated</option></select></label>
+        <label class="filter-label">Sort by <select id="record-sort"><option value="name">Name (A–Z)</option><option value="date">Enrollment date</option></select></label>
+      </div>
+      <div class="table-wrap records-table-wrap"><table><thead><tr><th>Student</th><th>Student ID</th><th>University / Program</th><th>Enrollment</th><th>Status</th><th>Actions</th></tr></thead><tbody id="record-rows"></tbody></table></div>
+      <div id="empty-records" class="empty-state"><span>▤</span><strong>No student records yet</strong><p>Validated registrations will appear here. Demo records stay in this browser.</p></div>
+    </section>
+    <footer>Student Services Demo <span>Built for demonstration · No production database or file storage connected</span><a href="index.html">Back to portfolio ↑</a></footer>
+  </main>
+
+  <dialog id="student-details"><div class="dialog-heading"><div><p class="eyebrow">STUDENT RECORD</p><h2>Student details</h2></div><button type="button" class="icon-button" id="close-details" aria-label="Close details">×</button></div><div id="details-content" class="details-grid"></div></dialog>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

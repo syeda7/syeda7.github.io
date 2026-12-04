@@ -1,0 +1,16 @@
+{
+  "name": "student-registration-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "lint": "node --check src/validation.js && node --check src/app.js && node --check src/api.js",
+    "build": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  },
+  "dependencies": {
+    "@e965/xlsx": "^0.20.3"
+  }
+}
